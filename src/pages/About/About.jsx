@@ -11,7 +11,7 @@ export default function About() {
         sub="Preventive Dental Arch, Khilgaon — we care about your smile, from root to crown. Your dental health is our top priority."
       />
       <AboutSection />
-      <Doctor />
+    
       <Gallery />
     </>
   );
