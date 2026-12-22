@@ -1,66 +1,24 @@
 import { Link } from 'react-router';
 import { aboutImage, aboutPoints, clinic } from '../../constants/site.js';
-import { CheckIcon, ArrowRight, CalendarIcon, PhoneIcon, PinIcon, ClockIcon, WhatsAppIcon, BigTooth } from '../../assets/icons/icons.jsx';
-
+import { Icon } from '../../assets/icons/icons.jsx';
+import Reveal from './Reveal.jsx';
+import SectionHeading from './SectionHeading.jsx';
 export default function About() {
   return (
-    <section id="about" className="pb-16 pt-12 lg:pb-20 lg:pt-16">
-      <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr_1fr]">
-        <img src={aboutImage} alt="Modern dental clinic interior (generic demo photo)"
-          className="h-full min-h-70 w-full rounded-3xl object-cover shadow-card" />
-
-        <div className="flex flex-col justify-center py-2">
-          <p className="text-sm font-extrabold uppercase tracking-widest text-brand">About Preventive Dental Arch</p>
-          <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight">
-            A Khilgaon Dental Clinic<br />You Can Trust
-          </h2>
-          <p className="mt-4 leading-relaxed text-slate-600">
-            {clinic.description} Led by Dr. Mimuna Ahmed Mishu in the heart of Khilgaon,
-            we believe in <strong>preventing problems, preserving smiles</strong> — most people
-            wait until tooth pain forces a visit, but a regular check-up catches small
-            problems early, before they become big and costly.
-          </p>
-          <p className="mt-3 font-bn font-semibold text-brand-deep/80">
-            হাসুন আত্মবিশ্বাসের সাথে — ব্যথা হওয়ার আগেই চেক-আপ করুন।
-          </p>
-          <ul className="mt-5 grid gap-2.5">
-            {aboutPoints.map((p) => (
-              <li key={p} className="flex items-center gap-2.5 font-semibold">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckIcon size={11} /></span>
-                {p}
-              </li>
-            ))}
-          </ul>
-          <Link to="/doctors" className="btn-primary mt-6 self-start">Meet the Doctor <ArrowRight size={15} /></Link>
-        </div>
-
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-light to-sky-100 p-6 shadow-card">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand shadow-card">
-            <CalendarIcon size={24} />
-          </span>
-          <h3 className="mt-4 text-[22px] font-extrabold leading-tight">Book Your Appointment</h3>
-          <p className="mt-1 text-sm text-slate-600">Take the first step towards a healthier smile!</p>
-          <a href={clinic.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full !bg-[#1FAA55] hover:!bg-[#178a44] !py-3.5 !text-[15px]">
-            <WhatsAppIcon size={18} /> Schedule on WhatsApp <ArrowRight size={16} />
-          </a>
-          <div className="relative z-10 mt-6 grid gap-3 text-[15px] font-bold">
-            <span className="flex items-center gap-2.5">
-              <a href={clinic.phoneHref} className="flex items-center gap-2.5 hover:text-brand transition">
-                <span className="text-brand"><PhoneIcon size={18} /></span> {clinic.phoneDisplay}
-              </a>
-              <a href={clinic.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-                className="grid h-7 w-7 place-items-center rounded-full bg-[#25D366] text-white transition hover:scale-110">
-                <WhatsAppIcon size={15} />
-              </a>
-            </span>
-            <p className="flex items-center gap-2.5">
-              <span className="text-brand"><ClockIcon size={18} /></span> Every Day: 10:00 AM – 10:00 PM
-            </p>
-            <a href={clinic.mapsHref} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 hover:text-brand transition">
-              <span className="mt-0.5 text-brand"><PinIcon size={18} /></span> {clinic.address}
-            </a>
-          </div>
-          <BigTooth className="animate-floaty pointer-events-none absolute -bottom-4 right-2 w-24 opacity-90" />
+    <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+      <Reveal className="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div className="absolute -left-4 -top-4 h-full w-full rounded-t-[999px] rounded-b-[2rem] bg-gold/25" aria-hidden="true" />
+        <img src={aboutImage} alt="Modern dental clinic interior (demo photo)" className="relative aspect-[4/5] w-full rounded-t-[999px] rounded-b-[2rem] object-cover shadow-card sm:aspect-square" loading="lazy" />
+        <p className="relative mt-3 text-center text-xs text-slate-500">Demo photo — replace with the clinic's own photo.</p>
+      </Reveal>
+      <div>
+        <SectionHeading align="left" eyebrow="Welcome" title="Dentistry with an" accent="artist's eye" sub={`${clinic.fullName} brings cosmetic and general dentistry together at ${clinic.addressShort} — smile design, orthodontics, implants and everyday care, explained honestly before treatment begins.`} />
+        <ul className="mt-7 space-y-3">
+          {aboutPoints.map((p) => <li key={p} className="flex gap-3 font-semibold text-brand-deep/90"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand"><Icon name="check" className="h-4 w-4" /></span>{p}</li>)}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/about" className="btn-primary">More About Us</Link>
+          <Link to="/doctors" className="btn-outline">Meet the Doctor</Link>
         </div>
       </div>
     </section>

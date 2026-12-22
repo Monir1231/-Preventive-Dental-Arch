@@ -1,14 +1,18 @@
 import { Link } from 'react-router';
-import { ArrowRight } from '../../assets/icons/icons.jsx';
-export default function ArticleCard({ article }) {
+import { Icon } from '../../assets/icons/icons.jsx';
+import Reveal from '../common/Reveal.jsx';
+export default function ArticleCard({ article, index = 0 }) {
   return (
-    <article className="group overflow-hidden rounded-3xl border border-brand-light bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
-      <div className="overflow-hidden"><img src={article.image} alt={article.title} className="h-44 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
-      <div className="p-5">
-        <p className="text-[12px] font-extrabold uppercase tracking-widest text-brand">{article.tag}</p>
-        <h3 className="mt-1.5 font-extrabold leading-snug">{article.title}</h3>
-        <Link to={`/blog/${article.id}`} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-brand hover:gap-2.5 transition-all">Read More <ArrowRight size={14} /></Link>
-      </div>
-    </article>
+    <Reveal delay={(index % 3) * 0.08} className="h-full">
+      <article className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-brand/10 bg-white shadow-card transition hover:-translate-y-1">
+        <img src={article.image} alt="" className="h-44 w-full object-cover" loading="lazy" />
+        <div className="flex flex-1 flex-col p-6">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-gold-dark">{article.category} · {article.readMins} min read</p>
+          <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-brand-deep">{article.title}</h3>
+          <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">{article.body}</p>
+          <Link to={`/blog/${article.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-gold-dark">Read article <Icon name="arrow" className="h-4 w-4" /></Link>
+        </div>
+      </article>
+    </Reveal>
   );
 }

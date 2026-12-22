@@ -1,40 +1,25 @@
 import { useState } from 'react';
-import { faqs, clinic } from '../../constants/site.js';
+import { faqs } from '../../constants/site.js';
+import { Icon } from '../../assets/icons/icons.jsx';
+import Reveal from './Reveal.jsx';
 import SectionHeading from './SectionHeading.jsx';
-import { ChevronDown, WhatsAppIcon } from '../../assets/icons/icons.jsx';
-
-export default function Faq() {
+export default function Faq({ heading = true }) {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="bg-gradient-to-b from-brand-light/70 via-brand-soft to-white py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow="Common Questions" title="Frequently Asked Questions"
-          sub="Serial, timing ar location niye sadharon proshner uttor." />
-        <div className="mx-auto mt-10 grid max-w-3xl gap-4">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={f.q} className="overflow-hidden rounded-3xl border border-brand-light bg-white shadow-card">
-                <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-extrabold text-brand-deep transition hover:text-brand">
-                  {f.q}
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-light text-brand transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>
-                    <ChevronDown size={18} />
-                  </span>
-                </button>
-                {isOpen && (
-                  <p className="animate-fade-up px-6 pb-6 leading-relaxed text-slate-600">{f.a}</p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <p className="mt-8 text-center font-semibold text-slate-600">
-          Aro proshno ache?{' '}
-          <a href={clinic.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-extrabold text-[#178a44] hover:underline">
-            <WhatsAppIcon size={16} /> WhatsApp e jiggesh korun
-          </a>
-        </p>
+    <section className="mx-auto max-w-4xl px-4 py-16 lg:px-8 lg:py-24">
+      {heading && <SectionHeading eyebrow="Questions" title="Frequently asked" accent="questions" sub="Honest answers — including what still needs confirming with the clinic." />}
+      <div className="mt-10 space-y-3">
+        {faqs.map((f, i) => (
+          <Reveal key={f.q} delay={i * 0.04}>
+            <div className="overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-card">
+              <button className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-brand-deep" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
+                {f.q}
+                <span className={`shrink-0 text-gold-dark transition-transform ${open === i ? 'rotate-90' : ''}`}><Icon name="chevron" className="h-5 w-5" /></span>
+              </button>
+              {open === i && <p className="border-t border-brand/10 px-5 py-4 leading-relaxed text-slate-600">{f.a}</p>}
+            </div>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

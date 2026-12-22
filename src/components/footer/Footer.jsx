@@ -1,95 +1,46 @@
-import { Link, useNavigate } from 'react-router';
-import { useDispatch } from 'react-redux';
-import { clinic, services } from '../../constants/site.js';
-import { setSelectedService } from '../../redux/slices/appointmentSlice.js';
-import { Logo } from '../navbar/Navbar.jsx';
-import { PhoneIcon, MailIcon, PinIcon, ClockIcon, SocialRow, ArrowRight, WhatsAppIcon } from '../../assets/icons/icons.jsx';
-
-const quickLinks = [
-  { label: 'Home', href: '/' }, { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' }, { label: 'Doctors', href: '/doctors' },
-  { label: 'Blog', href: '/blog' }, { label: 'Contact', href: '/contact' },
-  { label: 'Book Serial', href: '/appointment' },
-];
-
+import { Link } from 'react-router';
+import { clinic, meta, navLinks, services } from '../../constants/site.js';
+import { Icon, ToothIcon } from '../../assets/icons/icons.jsx';
 export default function Footer() {
-  const dispatch = useDispatch(); const navigate = useNavigate();
-  const onSelect = (name) => { dispatch(setSelectedService(name)); navigate('/appointment'); };
   return (
-    <footer className="bg-brand-deep pb-20 text-white lg:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 xl:grid-cols-[1.3fr_.8fr_1fr_1.1fr_1fr]">
+    <footer className="bg-brand-deep pb-24 pt-14 text-cream/80 lg:pb-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
-          <Logo light />
-          <p className="mt-4 text-sm font-semibold text-white/70">{clinic.tagline}</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/60">
-            Demo concept website for Preventive Dental Arch, Khilgaon — prepared to show
-            how the clinic's official website could look and work.
-          </p>
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-t-full rounded-b-xl bg-cream/10 text-gold"><ToothIcon className="h-6 w-6" /></span>
+            <p className="font-display text-xl font-bold text-cream">{clinic.name} <span className="text-gold">{clinic.nameAccent}</span></p>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed">{clinic.description}</p>
+          {meta.demoConcept && <p className="mt-4 rounded-xl border border-gold/40 bg-cream/5 p-3 text-xs leading-relaxed text-gold">Demo redesign concept — the clinic already has an official website. Please confirm details with the clinic.</p>}
         </div>
-
-        <nav aria-label="Quick links">
-          <h3 className="font-extrabold">Quick Links</h3>
-          <ul className="mt-4 grid gap-2.5 text-sm text-white/75">
-            {quickLinks.map((l) => (
-              <li key={l.label}><Link to={l.href} className="transition hover:text-sky-300">{l.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-
         <div>
-          <h3 className="font-extrabold">Our Services</h3>
-          <ul className="mt-4 grid gap-2.5 text-sm text-white/75">
-            {services.map((s) => (
-              <li key={s.name}>
-                <button type="button" onClick={() => onSelect(s.name)} className="text-left transition hover:text-sky-300">
-                  {s.name}
-                </button>
-              </li>
-            ))}
+          <h3 className="font-display text-lg font-semibold text-cream">Quick Links</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {navLinks.map((l) => <li key={l.href}><Link className="hover:text-gold" to={l.href}>{l.label}</Link></li>)}
+            <li><Link className="hover:text-gold" to="/appointment">Book Appointment</Link></li>
+            <li><Link className="hover:text-gold" to="/testimonials">Why Choose Us & FAQ</Link></li>
           </ul>
         </div>
-
         <div>
-          <h3 className="font-extrabold">Contact Us</h3>
-          <ul className="mt-4 grid gap-3 text-sm text-white/80">
-            <li><a href={clinic.phoneHref} className="flex items-center gap-2.5 hover:text-sky-300 transition"><PhoneIcon size={15} /> {clinic.phoneDisplay}</a></li>
-            <li><a href={clinic.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-sky-300 transition"><span className="text-[#25D366]"><WhatsAppIcon size={15} /></span> WhatsApp: {clinic.phoneDisplay}</a></li>
-            <li><a href={`mailto:${clinic.email}`} className="flex items-center gap-2.5 hover:text-sky-300 transition"><MailIcon size={15} /> {clinic.email}</a></li>
-            <li>
-              <a href={clinic.mapsHref} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 hover:text-sky-300 transition">
-                <span className="mt-0.5"><PinIcon size={15} /></span> {clinic.address}
-              </a>
-            </li>
-            <li>
-              <a href={clinic.directionsHref} target="_blank" rel="noopener noreferrer" data-testid="footer-directions"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-[13px] font-extrabold text-[#06351F] transition hover:-translate-y-0.5 hover:bg-white">
-                <PinIcon size={14} /> Get Directions
-              </a>
-            </li>
+          <h3 className="font-display text-lg font-semibold text-cream">Services</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {services.slice(0, 6).map((s) => <li key={s.id}><Link className="hover:text-gold" to="/services">{s.name}</Link></li>)}
           </ul>
-          <SocialRow className="mt-5" facebook={clinic.facebook} />
         </div>
-
         <div>
-          <h3 className="font-extrabold">Opening Hours</h3>
-          <ul className="mt-4 grid gap-3 text-sm text-white/80">
-            {clinic.hours.map((h) => (
-              <li key={h.days} className="flex items-start gap-2.5">
-                <span className="mt-0.5"><ClockIcon size={15} /></span>
-                <span>{h.days}:<br />{h.time}</span>
-              </li>
-            ))}
+          <h3 className="font-display text-lg font-semibold text-cream">Visit Us</h3>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li className="flex gap-2"><Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{clinic.address}</li>
+            {clinic.phones.map((p) => <li key={p}><a className="flex gap-2 hover:text-gold" href={`tel:${p.replace(/[^+\d]/g, '')}`}><Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{p}</a></li>)}
+            {clinic.hours.map((h) => <li key={h.days} className="flex gap-2"><Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{h.days}: {h.time}</li>)}
+            <li><a className="flex gap-2 hover:text-gold" href={clinic.facebook} target="_blank" rel="noreferrer"><Icon name="facebook" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />Facebook Page</a></li>
+            <li><a className="flex gap-2 hover:text-gold" href={clinic.officialWebsite} target="_blank" rel="noreferrer"><Icon name="globe" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />Existing Official Website</a></li>
           </ul>
-          <Link to="/appointment" className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-6 py-3 text-sm font-extrabold transition hover:border-white hover:bg-white hover:text-brand-deep">
-            Book Appointment <ArrowRight size={15} />
-          </Link>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-[13px] text-white/60 sm:px-6">
-          <p>© 2026 Preventive Dental Arch, Khilgaon. Demo concept — not the official website yet.</p>
-          <p>Designed with <span className="text-red-400">♥</span> by Monir</p>
-        </div>
+      <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-cream/15 px-4 pt-6 text-xs lg:px-8">
+        <p>© {new Date().getFullYear()} {clinic.fullName}, {clinic.area}. Demo concept website.</p>
+        <p>Sources: {meta.sources.join(' · ')} · Verified {meta.verifiedDate}</p>
       </div>
     </footer>
   );

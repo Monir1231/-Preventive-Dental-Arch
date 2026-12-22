@@ -1,3 +1,2 @@
-import { services } from '../constants/site.js';
-export const serviceService = { getServices: () => services };
-export default serviceService;
+import data from '../data/data.json';
+export const getServices = async () => data.services;

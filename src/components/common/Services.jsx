@@ -1,15 +1,16 @@
+import { Link } from 'react-router';
 import { services } from '../../constants/site.js';
-import SectionHeading from './SectionHeading.jsx';
 import ServiceCard from '../cards/ServiceCard.jsx';
-export default function Services() {
+import SectionHeading from './SectionHeading.jsx';
+export default function Services({ limit = 6 }) {
   return (
-    <section id="services" className="py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow="Our Services" title="Dental Care Services" sub="From routine check-ups to tooth pain relief — tap Learn More to book that service on WhatsApp." />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {services.map((s) => <ServiceCard key={s.name} service={s} />)}
+    <section className="bg-brand-soft py-16 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <SectionHeading eyebrow="Our Services" title="Care for every" accent="smile" sub="From smile design and aligners to implants and everyday dentistry. No prices are published here — your plan and cost are explained after examination." />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.slice(0, limit).map((s, i) => <ServiceCard key={s.id} service={s} index={i} />)}
         </div>
-        <p className="mt-6 text-center text-[12px] font-semibold text-slate-400">Demo service list — final services to be confirmed with the clinic.</p>
+        <div className="mt-10 text-center"><Link to="/services" className="btn-gold">View All Services</Link></div>
       </div>
     </section>
   );

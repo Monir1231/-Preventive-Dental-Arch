@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "leadId": "DHK-2026-001",
+    "source": "Google Sheet Leads row 2 (matches research JSON)",
+    "verifiedDate": "2026-12-22",
+    "leadScore": 55,
+    "leadPriority": "Low",
+    "demoConcept": true,
+    "demoNote": "Redesign demo concept — the clinic already has an official website. Demo content is labelled; confirm all details with the clinic before launch.",
+    "sources": [
+      "cosmodentdental.com",
+      "facebook.com/cosmodentdhaka"
+    ],
+    "conflicts": [
+      "Floor listed as 3rd in sheet address (3rd floor BATA & Sultan Dines); other listings say 4th — confirm with clinic.",
+      "Phone number variants exist across listings; the two numbers below are from the verified sheet.",
+      "Opening hours differ between sources; site FAQ says 10 AM–9 PM, Friday closed — please confirm before visiting.",
+      "Aggregator rating 4.9 is not Google-verified, so no rating is shown on this site."
+    ]
+  },
+  "clinic": {
+    "name": "Cosmodent",
+    "nameAccent": "Dental Care",
+    "fullName": "Cosmodent Dental Care",
+    "area": "Dhanmondi",
+    "city": "Dhaka",
+    "tagline": "The art of a confident smile",
+    "description": "Cosmetic and general dentistry in the heart of Dhanmondi — smile design, orthodontics, implants and everyday dental care, now with easy WhatsApp appointment booking.",
+    "address": "146/G Satmasjid Road, Zigatola Bus Stand, Dhanmondi, Dhaka-1209 (3rd floor, BATA & Sultan Dines)",
+    "addressShort": "146/G Satmasjid Road, Zigatola, Dhanmondi, Dhaka-1209",
+    "phones": [
+      "+8801611-957515",
+      "+8801711-957515"
+    ],
+    "whatsapp": "8801611957515",
+    "email": null,
+    "facebook": "https://www.facebook.com/cosmodentdhaka",
+    "officialWebsite": "http://cosmodentdental.com/",
+    "onlineBooking": "No — call-based; no booking form found on the existing website (this demo adds WhatsApp booking).",
+    "rating": null,
+    "hours": [
+      {
+        "days": "Saturday – Thursday",
+        "time": "10:00 AM – 9:00 PM"
+      },
+      {
+        "days": "Friday",
+        "time": "Closed"
+      }
+    ],
+    "hoursNote": "Hours from the existing website FAQ (10 AM–9 PM, Friday closed). Listings differ, so please confirm on WhatsApp or by phone before visiting.",
+    "openHour": 10,
+    "closeHour": 21,
+    "closedWeekday": 5
+  },
+  "navLinks": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Doctors",
+      "href": "/doctors"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "heroTrust": [
+    {
+      "icon": "clock",
+      "value": "Sat – Thu",
+      "label": "10:00 AM – 9:00 PM · Fri closed"
+    },
+    {
+      "icon": "pin",
+      "value": "Zigatola, Dhanmondi",
+      "label": "Satmasjid Road, Dhaka-1209"
+    },
+    {
+      "icon": "whatsapp",
+      "value": "WhatsApp Booking",
+      "label": "Appointment in one message"
+    }
+  ],
+  "serviceCategories": [
+    "All",
+    "Cosmetic",
+    "Orthodontics",
+    "Implants & Restorative",
+    "General"
+  ],
+  "services": [
+    {
+      "id": "smile-design",
+      "icon": "sparkles",
+      "category": "Cosmetic",
+      "name": "Cosmetic Dentistry & Smile Design",
+      "desc": "A planned, natural-looking smile makeover tailored to your face.",
+      "detail": "Smile design looks at tooth shape, colour, alignment and gum line together, then plans the smallest combination of treatments — whitening, veneers, bonding or alignment — to reach a balanced, natural result. Your dentist will explain options, visits and costs before anything begins.",
+      "points": [
+        "Personal smile assessment",
+        "Natural, balanced result",
+        "Clear plan before treatment"
+      ]
+    },
+    {
+      "id": "veneers",
+      "icon": "layers",
+      "category": "Cosmetic",
+      "name": "Veneers",
+      "desc": "Thin porcelain shells that reshape and brighten front teeth.",
+      "detail": "Veneers are thin custom-made shells bonded to the front of teeth to improve colour, shape and small gaps or chips. They are planned carefully so the result looks like healthy natural teeth, not artificial.",
+      "points": [
+        "Custom shade & shape",
+        "Fixes chips and gaps",
+        "Long-lasting porcelain"
+      ]
+    },
+    {
+      "id": "whitening",
+      "icon": "sun",
+      "category": "Cosmetic",
+      "name": "Teeth Whitening",
+      "desc": "Safely lift stains and brighten your natural tooth colour.",
+      "detail": "Professional whitening uses dentist-supervised gel to lighten stains from tea, coffee and everyday foods. Your teeth and gums are checked first, and you will be told honestly what shade change is realistic for you.",
+      "points": [
+        "Dentist-supervised",
+        "Checked before treatment",
+        "Honest shade expectations"
+      ]
+    },
+    {
+      "id": "orthodontics",
+      "icon": "align",
+      "category": "Orthodontics",
+      "name": "Orthodontics & Clear Aligners",
+      "desc": "Straighten crowded or gapped teeth with braces or aligners.",
+      "detail": "Orthodontic treatment gradually moves teeth into better alignment for appearance, bite and easier cleaning. Depending on your case, options may include fixed braces or removable clear aligners — suitability is confirmed after examination and records.",
+      "points": [
+        "Braces & aligner options",
+        "Bite and alignment care",
+        "Planned step by step"
+      ]
+    },
+    {
+      "id": "implants",
+      "icon": "anchor",
+      "category": "Implants & Restorative",
+      "name": "Dental Implants",
+      "desc": "A fixed, natural-feeling replacement for missing teeth.",
+      "detail": "A dental implant replaces the root of a missing tooth and supports a crown that looks and chews like your own tooth, without grinding neighbouring teeth. Suitability depends on bone and general health, assessed at consultation.",
+      "points": [
+        "Fixed, not removable",
+        "Protects neighbouring teeth",
+        "Eat and smile confidently"
+      ]
+    },
+    {
+      "id": "root-canal",
+      "icon": "activity",
+      "category": "Implants & Restorative",
+      "name": "Root Canal Treatment",
+      "desc": "Save a painful or infected tooth instead of removing it.",
+      "detail": "When decay or injury reaches the nerve, root canal treatment removes the infected tissue, disinfects the canals and seals the tooth, usually followed by a crown to protect it. The goal is to stop pain and keep your natural tooth.",
+      "points": [
+        "Stops deep tooth pain",
+        "Saves natural tooth",
+        "Sealed and protected"
+      ]
+    },
+    {
+      "id": "crown-bridge",
+      "icon": "crown",
+      "category": "Implants & Restorative",
+      "name": "Crown & Bridge",
+      "desc": "Strong, natural-looking caps and bridges for damaged teeth.",
+      "detail": "A crown covers and protects a weakened or root-treated tooth; a bridge replaces one or more missing teeth using support from neighbouring teeth. Shade and shape are matched to your smile.",
+      "points": [
+        "Protects weak teeth",
+        "Matched to your shade",
+        "Restores chewing"
+      ]
+    },
+    {
+      "id": "scaling",
+      "icon": "shield",
+      "category": "General",
+      "name": "Scaling & Polishing",
+      "desc": "Remove plaque, tartar and stains for healthy gums.",
+      "detail": "Professional cleaning removes hardened tartar that brushing cannot, helping gums stay healthy and breath fresh. Regular scaling is the foundation of preventive dental care.",
+      "points": [
+        "Plaque & tartar removal",
+        "Healthier gums",
+        "Fresher breath"
+      ]
+    },
+    {
+      "id": "filling",
+      "icon": "checkup",
+      "category": "General",
+      "name": "Tooth-Coloured Filling",
+      "desc": "Natural-looking repair for cavities and chipped teeth.",
+      "detail": "Tooth-coloured composite filling restores cavities and small chips while blending with your natural tooth, preserving as much healthy tooth structure as possible.",
+      "points": [
+        "Matches tooth colour",
+        "For cavities & chips",
+        "Preserves healthy tooth"
+      ]
+    }
+  ],
+  "aboutPoints": [
+    "Cosmetic, orthodontic & implant dentistry under one roof",
+    "Easy WhatsApp appointment booking",
+    "Convenient Zigatola, Dhanmondi location",
+    "Honest advice — options explained before treatment"
+  ],
+  "doctors": [
+    {
+      "id": "haider-ali-khan",
+      "name": "Prof. Dr. Md. Haider Ali Khan",
+      "role": "Lead Doctor",
+      "initials": "HK",
+      "ownershipVerified": false,
+      "note": "Lead doctor listed for the clinic in verified public sources. Detailed credentials, chamber schedule and photo will be added here once confirmed by the clinic — nothing has been invented for this demo.",
+      "facebook": "https://www.facebook.com/cosmodentdhaka"
+    }
+  ],
+  "doctorOptions": [
+    "Prof. Dr. Md. Haider Ali Khan",
+    "No Preference"
+  ],
+  "whyChooseUs": [
+    {
+      "icon": "sparkles",
+      "title": "Smile-First Approach",
+      "desc": "Cosmetic planning that aims for a natural, balanced smile — not an artificial look."
+    },
+    {
+      "icon": "whatsapp",
+      "title": "Book on WhatsApp",
+      "desc": "No waiting on hold and no paper forms. Send one message and your appointment request is done."
+    },
+    {
+      "icon": "pin",
+      "title": "Easy Dhanmondi Location",
+      "desc": "On Satmasjid Road at Zigatola Bus Stand — easy to reach from anywhere in Dhanmondi."
+    },
+    {
+      "icon": "shield",
+      "title": "Honest, Explained Care",
+      "desc": "Options, visits and costs explained before treatment begins, so you can decide with confidence."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I book an appointment?",
+      "a": "Use the booking form on this site — it opens WhatsApp with your details ready to send to the clinic. You can also call or message directly on +8801611-957515 or +8801711-957515."
+    },
+    {
+      "q": "What are the opening hours?",
+      "a": "Saturday to Thursday, 10:00 AM – 9:00 PM; Friday closed, according to the existing website FAQ. Listings differ, so please confirm on WhatsApp before visiting."
+    },
+    {
+      "q": "Where exactly is the clinic?",
+      "a": "146/G Satmasjid Road, Zigatola Bus Stand, Dhanmondi, Dhaka-1209 (3rd floor, BATA & Sultan Dines). Use the Get Directions button on the Contact page for Google Maps. Note: some listings mention a different floor — confirm on WhatsApp if unsure."
+    },
+    {
+      "q": "Do you offer clear aligners and implants?",
+      "a": "Orthodontics/aligners and dental implants are among the services listed for the clinic. Suitability depends on examination, so book a consultation first for an honest assessment."
+    },
+    {
+      "q": "How much will my treatment cost?",
+      "a": "Costs depend on your specific case, so this demo does not publish prices. After examination, the clinic can explain options and costs before you commit to treatment."
+    },
+    {
+      "q": "Is this the clinic's official website?",
+      "a": "This page is a redesign demo concept. The clinic's existing official website is cosmodentdental.com and its Facebook page is facebook.com/cosmodentdhaka. Details here should be confirmed with the clinic before launch."
+    }
+  ],
+  "articles": [
+    {
+      "title": "Braces vs Clear Aligners: How to Choose",
+      "slug": "braces-vs-clear-aligners",
+      "category": "Orthodontics",
+      "readMins": 4,
+      "tag": "Dental Education (Demo)",
+      "imageKey": "blog1",
+      "body": "Both braces and clear aligners straighten teeth, but they suit different lifestyles and cases. Braces are fixed and work around the clock, making them reliable for complex movements. Aligners are removable and discreet, but they only work if worn 20–22 hours a day. The right choice depends on crowding, bite, budget and your daily routine — an orthodontic assessment with records is the honest first step. This article is general dental education for this demo site, not medical advice for your specific case."
+    },
+    {
+      "title": "What to Expect from Dental Implants",
+      "slug": "what-to-expect-dental-implants",
+      "category": "Implants",
+      "readMins": 4,
+      "tag": "Dental Education (Demo)",
+      "imageKey": "blog2",
+      "body": "A dental implant replaces a missing tooth root with a small titanium post, which bonds with the jawbone over a few months before a crown is fitted on top. The process usually involves assessment and imaging, implant placement, a healing period, and finally the crown. Good oral hygiene and not smoking improve success. Only an examination can confirm whether an implant is right for you. This article is general dental education for this demo site, not medical advice for your specific case."
+    },
+    {
+      "title": "Keeping a Whiter Smile After Whitening",
+      "slug": "keeping-whiter-smile",
+      "category": "Cosmetic",
+      "readMins": 3,
+      "tag": "Dental Education (Demo)",
+      "imageKey": "blog3",
+      "body": "After professional whitening, the first 48 hours matter most: avoid tea, coffee, coloured drinks and smoking while enamel is more absorbent. Afterwards, brush twice daily with fluoride toothpaste, rinse after staining drinks, and keep up regular scaling and polishing. Whitening lightens natural teeth but does not change crowns or fillings, so plan cosmetic work in the right order with your dentist. This article is general dental education for this demo site, not medical advice for your specific case."
+    },
+    {
+      "title": "Why Gums Bleed — and When to See a Dentist",
+      "slug": "why-gums-bleed",
+      "category": "General",
+      "readMins": 3,
+      "tag": "Dental Education (Demo)",
+      "imageKey": "blog1",
+      "body": "Bleeding gums are most often a sign of plaque and tartar irritating the gum line. Gentle twice-daily brushing, daily flossing and professional scaling usually calm early gum disease. If bleeding persists, or you notice swelling, bad breath that does not go away, or loose teeth, see a dentist promptly — early treatment is simpler and cheaper. This article is general dental education for this demo site, not medical advice for your specific case."
+    }
+  ],
+  "gallery": [
+    {
+      "imageKey": "galleryInterior1",
+      "caption": "Calm, premium clinic interior"
+    },
+    {
+      "imageKey": "galleryTreatment",
+      "caption": "Gentle, careful treatment"
+    },
+    {
+      "imageKey": "galleryConsult",
+      "caption": "Consultation & smile planning"
+    },
+    {
+      "imageKey": "galleryAligner",
+      "caption": "Smile with confidence"
+    },
+    {
+      "imageKey": "galleryInterior2",
+      "caption": "Clean, bright treatment room"
+    },
+    {
+      "imageKey": "galleryXray",
+      "caption": "Reviewing X-rays together"
+    },
+    {
+      "imageKey": "galleryTools",
+      "caption": "Sterile instruments, careful hands"
+    },
+    {
+      "imageKey": "galleryInterior3",
+      "caption": "Comfortable waiting space"
+    },
+    {
+      "imageKey": "heroDentist",
+      "caption": "Your dental care team"
+    }
+  ],
+  "galleryNote": "Demo photos — generic stock images, not the clinic's own photos. Replace with real clinic photos before launch.",
+  "testimonials": [],
+  "testimonialsNote": "No verified patient reviews were available from public sources, so none are shown. Real Google/Facebook reviews can be added here once the clinic confirms them.",
+  "timeSlots": [
+    "10:00 AM",
+    "11:00 AM",
+    "12:00 PM",
+    "1:00 PM",
+    "2:00 PM",
+    "3:00 PM",
+    "4:00 PM",
+    "5:00 PM",
+    "6:00 PM",
+    "7:00 PM",
+    "8:00 PM"
+  ]
+}

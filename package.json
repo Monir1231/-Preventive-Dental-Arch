@@ -1,8 +1,22 @@
 {
+  "name": "cosmodent-dental-care-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.95.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-redux": "^9.3.2",
     "react-router": "^8.5.5"
   },
@@ -11,17 +25,5 @@
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.5"
-  },
-  "name": "preventive-dental-arch-website",
-  "private": true,
-  "scripts": {
-    "build": "vite build",
-    "dev": "vite",
-    "preview": "vite preview"
-  },
-  "type": "module",
-  "version": "1.0.0",
-  "engines": {
-    "node": ">=22.22.0"
   }
 }
